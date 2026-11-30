@@ -1,0 +1,640 @@
+<title>מניינים בבת ים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&family=Rubik:wght@500;600&display=swap">
+<style>
+/* Layout: a deep-sea header band with today's zmanim, then a single working column: tabs → filters → list */
+:root {
+  --bg: #F2F5F5; --surface: #FFFFFF; --ink: #12263A; --muted: #586A77; --line: #D9E2E5;
+  --sea: #0B6E78; --sea-ink: #FFFFFF; --sea-soft: #DCEEEF;
+  --brass: #8F6210; --brass-soft: #F4EAD3;
+  --danger: #B3261E; --ok: #2B7A4B; --warn: #9A5B00;
+  --head-bg: #0E2A3C; --head-fg: #F1F6F7; --head-muted: #9DB7C3; --head-line: #24485C;
+  --f-display: "Frank Ruhl Libre", "Times New Roman", serif;
+  --f-body: "Heebo", "Segoe UI", Arial, sans-serif;
+  --f-num: "Rubik", "Heebo", Arial, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A131A; --surface: #111F29; --ink: #E4EDF1; --muted: #93A6B2; --line: #22353F;
+  --sea: #4BBFC8; --sea-ink: #062027; --sea-soft: #12363C;
+  --brass: #E2B85C; --brass-soft: #352A14;
+  --danger: #F08A82; --ok: #7CD29E; --warn: #F0B45A;
+  --head-bg: #08202D; --head-fg: #EAF3F5; --head-muted: #86A6B4; --head-line: #1C3F50;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0A131A; --surface: #111F29; --ink: #E4EDF1; --muted: #93A6B2; --line: #22353F;
+  --sea: #4BBFC8; --sea-ink: #062027; --sea-soft: #12363C;
+  --brass: #E2B85C; --brass-soft: #352A14;
+  --danger: #F08A82; --ok: #7CD29E; --warn: #F0B45A;
+  --head-bg: #08202D; --head-fg: #EAF3F5; --head-muted: #86A6B4; --head-line: #1C3F50;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.app { direction: rtl; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+
+/* Header */
+.hero { background: var(--head-bg); color: var(--head-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 28px); padding-bottom: 22px; border-bottom: 3px solid var(--sea); }
+.hero .wrap { display: grid; gap: 16px; }
+.hero h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 6vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.hero .dates { color: var(--head-muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.hero .dates b { color: var(--head-fg); font-weight: 500; }
+.zmanim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--head-line); border-radius: var(--r); overflow: hidden; }
+.zman { padding: 10px 12px; display: grid; gap: 2px; }
+.zman + .zman { border-inline-start: 1px solid var(--head-line); }
+.zman span { font-size: 12px; color: var(--head-muted); letter-spacing: 0.02em; }
+.zman strong { font-family: var(--f-num); font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; }
+.coords { font-size: 12px; color: var(--head-muted); font-family: var(--f-num); direction: ltr; text-align: right; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; padding-block: 18px 6px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 500; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.banner { margin-top: 10px; padding: 10px 14px; border-radius: var(--r); background: var(--brass-soft); color: var(--ink); font-size: 14px; border: 1px solid var(--line); }
+.banner[data-kind="info"] { background: var(--sea-soft); }
+
+/* Filters */
+.filters { display: grid; gap: 10px; padding-block: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 11px; cursor: pointer; font-size: 14px; display: inline-flex; gap: 6px; align-items: baseline; }
+.chip small { color: var(--muted); font-size: 11px; }
+.chip[aria-pressed="true"] { background: var(--sea); color: var(--sea-ink); border-color: var(--sea); }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .8; }
+.search { width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 10px 12px; }
+
+/* Times list */
+.list { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 40px; }
+.row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row.past { opacity: .5; }
+.row.next { background: var(--sea-soft); }
+.t { display: grid; gap: 0; }
+.t strong { font-family: var(--f-num); font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.t small { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.next-flag { font-size: 11px; font-weight: 700; color: var(--sea); letter-spacing: .04em; }
+.main { min-width: 0; display: grid; gap: 2px; }
+.main .name { font-weight: 700; font-size: 16px; background: none; border: 0; padding: 0; text-align: right; cursor: pointer; color: var(--ink); }
+.main .name:hover { color: var(--sea); text-decoration: underline; }
+.meta { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; background: var(--brass-soft); color: var(--brass); justify-self: start; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.nav a { text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.nav a.waze { background: var(--sea); color: var(--sea-ink); border-color: var(--sea); }
+.nav a:hover { border-color: var(--sea); }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 76px minmax(0, 1fr); }
+  .row .nav { grid-column: 1 / -1; justify-content: flex-start; }
+  .t strong { font-size: 22px; }
+}
+
+/* Synagogue cards */
+.cards { display: grid; gap: 12px; margin-bottom: 40px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; }
+.card.flash { border-color: var(--sea); box-shadow: 0 0 0 3px var(--sea-soft); }
+.card-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.card h3 { font-family: var(--f-display); font-weight: 700; font-size: 22px; margin: 0; line-height: 1.2; }
+.card .notes { font-size: 14px; color: var(--muted); margin: 0; white-space: pre-line; }
+.sched { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sched-wrap { overflow-x: auto; }
+.sched th { text-align: right; font-weight: 500; color: var(--muted); font-size: 12px; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+.sched td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sched tr:last-child td { border-bottom: 0; }
+.sched .time { font-family: var(--f-num); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sched .time small { display: block; font-family: var(--f-body); font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.verified { font-size: 12px; color: var(--ok); }
+.verified.stale { color: var(--warn); }
+.acts { display: flex; gap: 4px; flex-wrap: wrap; }
+.mini { border: 1px solid var(--line); background: transparent; border-radius: 6px; font-size: 12.5px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+.mini:hover { border-color: var(--sea); }
+.mini.danger { color: var(--danger); }
+.mini.armed { background: var(--danger); color: var(--surface); border-color: var(--danger); }
+.card-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--muted); }
+.empty-sched { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* Empty / loading */
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 28px 20px; text-align: center; display: grid; gap: 10px; justify-items: center; margin-bottom: 40px; }
+.empty h2 { font-family: var(--f-display); font-size: 22px; margin: 0; }
+.empty p { margin: 0; color: var(--muted); max-width: 46ch; }
+.btn { border: 0; background: var(--sea); color: var(--sea-ink); font-weight: 700; border-radius: 8px; padding: 9px 18px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+
+/* Forms */
+.forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 12px 40px; align-items: start; }
+@media (max-width: 720px) { .forms { grid-template-columns: minmax(0, 1fr); } }
+form.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; }
+form.panel h2 { font-family: var(--f-display); font-size: 21px; margin: 0; }
+form.panel.editing { border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
+.field { display: grid; gap: 4px; }
+.field > label, .field > .lbl { font-size: 13px; font-weight: 500; }
+.field .hint { font-size: 12px; color: var(--muted); }
+.field input, .field select, .field textarea { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+.field textarea { min-height: 64px; resize: vertical; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.days { display: flex; flex-wrap: wrap; gap: 6px; }
+.days input { position: absolute; opacity: 0; pointer-events: none; }
+.days label { border: 1px solid var(--line); border-radius: 8px; padding: 5px 0; width: 38px; text-align: center; cursor: pointer; font-weight: 500; }
+.days input:checked + label { background: var(--sea); color: var(--sea-ink); border-color: var(--sea); }
+.days input:focus-visible + label { outline: 2px solid var(--sea); outline-offset: 2px; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.form-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.err { color: var(--danger); font-size: 13px; min-height: 0; }
+[dir="ltr"] { text-align: left; }
+[hidden] { display: none !important; }
+
+.toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); direction: rtl; }
+.foot { color: var(--muted); font-size: 12.5px; padding-block: 0 32px; }
+@media (prefers-reduced-motion: no-preference) { .row, .card { transition: background .2s, border-color .2s, box-shadow .2s; } }
+</style>
+
+<div class="app" dir="rtl" lang="he">
+  <header class="hero">
+    <div class="wrap">
+      <h1>מניינים בבת ים</h1>
+      <div class="dates"><b id="heb-date">&nbsp;</b><span id="greg-date"></span></div>
+      <div class="zmanim" aria-label="זמני היום בבת ים">
+        <div class="zman"><span>הנץ החמה</span><strong id="z-netz">--:--</strong></div>
+        <div class="zman"><span>שקיעה</span><strong id="z-shkia">--:--</strong></div>
+        <div class="zman"><span>צאת הכוכבים</span><strong id="z-tzeit">--:--</strong></div>
+      </div>
+      <div class="coords">32.017°N · 34.750°E · זמנים מחושבים, ייתכן הפרש של דקה</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-times" data-tab="times" aria-selected="true">מניינים לפי יום</button>
+      <button class="tab" role="tab" id="tab-syn" data-tab="syn" aria-selected="false">בתי כנסת</button>
+      <button class="tab" role="tab" id="tab-add" data-tab="add" aria-selected="false">הוספת מידע</button>
+    </div>
+    <div id="banner" class="banner" hidden></div>
+
+    <section id="view-times">
+      <div class="filters">
+        <div class="chips" id="day-chips" aria-label="יום"></div>
+        <div class="chips" id="type-chips" aria-label="סוג תפילה"></div>
+        <input class="search" id="q-times" type="search" placeholder="חיפוש לפי בית כנסת, רחוב, שכונה או נוסח">
+      </div>
+      <div id="times-out"></div>
+    </section>
+
+    <section id="view-syn" hidden>
+      <div class="filters">
+        <input class="search" id="q-syn" type="search" placeholder="חיפוש בית כנסת">
+      </div>
+      <div id="syn-out"></div>
+    </section>
+
+    <section id="view-add" hidden>
+      <div id="add-locked" class="empty" hidden>
+        <h2>צפייה בלבד</h2>
+        <p id="add-locked-msg">להוספת מידע צריך הרשאת “משתתף” בדף הזה. אפשר לבקש אותה מבעל הדף.</p>
+      </div>
+      <div class="forms" id="forms">
+        <form class="panel" id="syn-form" novalidate>
+          <h2 id="syn-form-title">בית כנסת חדש</h2>
+          <div class="field"><label for="s-name">שם בית הכנסת *</label><input id="s-name" required maxlength="80" placeholder="לדוגמה: אוהל משה"></div>
+          <div class="field"><label for="s-address">כתובת *</label><input id="s-address" required maxlength="120" placeholder="רחוב ומספר, בת ים"><span class="hint">הכתובת משמשת לניווט בוויז ובגוגל.</span></div>
+          <div class="two">
+            <div class="field"><label for="s-hood">שכונה</label><input id="s-hood" list="hoods" maxlength="40"></div>
+            <div class="field"><label for="s-nusach">נוסח</label>
+              <select id="s-nusach"><option value="">לא ידוע</option><option>ספרד</option><option>אשכנז</option><option>עדות המזרח</option><option>מרוקאי</option><option>תימני</option><option>חב״ד</option><option>אחר</option></select></div>
+          </div>
+          <div class="field"><label for="s-coords">מיקום מדויק (לא חובה)</label><input id="s-coords" dir="ltr" maxlength="300" placeholder="32.0154, 34.7489"><span class="hint">מדביקים קואורדינטות או קישור מגוגל מפות. כך הניווט מגיע בדיוק לפתח.</span></div>
+          <div class="field"><label for="s-notes">הערות</label><textarea id="s-notes" maxlength="400" placeholder="עזרת נשים, נגישות, כניסה מהחצר…"></textarea></div>
+          <div class="err" id="s-err" role="alert"></div>
+          <div class="form-acts"><button class="btn" type="submit" id="s-submit">הוספת בית הכנסת</button><button class="btn ghost" type="button" id="s-cancel" hidden>ביטול</button></div>
+        </form>
+
+        <form class="panel" id="p-form" novalidate>
+          <h2 id="p-form-title">מניין חדש</h2>
+          <div class="field"><label for="p-syn">בית כנסת *</label><select id="p-syn"></select></div>
+          <div class="field"><label for="p-type">תפילה *</label><select id="p-type"></select></div>
+          <div class="field"><label for="p-mode">מתי</label>
+            <select id="p-mode"><option value="fixed">שעה קבועה</option><option value="sunset">ביחס לשקיעה</option><option value="sunrise">ביחס לנץ החמה</option></select></div>
+          <div class="field" id="p-fixed"><label for="p-time">שעה *</label><input id="p-time" type="time" dir="ltr"></div>
+          <div class="two" id="p-rel" hidden>
+            <div class="field"><label for="p-offset">דקות</label><input id="p-offset" type="number" min="0" max="180" value="15" dir="ltr"></div>
+            <div class="field"><label for="p-dir">לפני / אחרי</label><select id="p-dir"><option value="-1">לפני</option><option value="1">אחרי</option></select></div>
+          </div>
+          <div class="field"><span class="lbl">ימים *</span>
+            <div class="days" id="p-days"></div>
+            <div class="quick"><button type="button" class="mini" data-q="0,1,2,3,4">א׳–ה׳</button><button type="button" class="mini" data-q="0,1,2,3,4,5">א׳–ו׳</button><button type="button" class="mini" data-q="6">שבת</button><button type="button" class="mini" data-q="0,1,2,3,4,5,6">כל יום</button><button type="button" class="mini" data-q="">ניקוי</button></div>
+          </div>
+          <div class="field"><label for="p-note">הערה</label><input id="p-note" maxlength="120" placeholder="לדוגמה: ראש חודש 06:15, בחורף בלבד"></div>
+          <div class="err" id="p-err" role="alert"></div>
+          <div class="form-acts"><button class="btn" type="submit" id="p-submit">הוספת המניין</button><button class="btn ghost" type="button" id="p-cancel" hidden>ביטול</button></div>
+        </form>
+      </div>
+    </section>
+
+    <p class="foot">המידע נאסף ומתעדכן על ידי המתפללים. לפני שיוצאים, כדאי לבדוק את תאריך האימות האחרון ליד כל מניין.</p>
+  </main>
+  <datalist id="hoods"><option value="מרכז העיר"><option value="רמת יוסף"><option value="רמת הנשיא"><option value="עמידר"><option value="נווה עובד"><option value="שיכון ותיקים"><option value="פארק הים"><option value="צפון העיר"></datalist>
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script>
+(function () {
+  document.documentElement.lang = 'he';
+  const LAT = 32.0167, LNG = 34.75;
+  const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  const DS = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+  const TYPES = ['שחרית','מנחה','ערבית','מנחה וערבית','קבלת שבת'];
+  const $ = id => document.getElementById(id);
+
+  const S = { syn: new Map(), prayers: [], loaded: { s: false, p: false }, tab: 'times', day: 0, type: 'הכל',
+    qt: '', qs: '', canWrite: null, meId: null, db: null, user: null, editSyn: null, editP: null, timedOut: false, noDb: false };
+
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : String(c)); }
+    return e;
+  }
+
+  // ---------- time & zmanim ----------
+  function jlm(date) {
+    const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23', weekday: 'short' });
+    const o = {}; f.formatToParts(date || new Date()).forEach(p => o[p.type] = p.value);
+    return { y: +o.year, m: +o.month, d: +o.day, min: (+o.hour % 24) * 60 + +o.minute, wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday) };
+  }
+  function sun(y, m, d, rising, zenith) {
+    const rad = Math.PI / 180, N = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5), lh = LNG / 15;
+    const t = N + ((rising ? 6 : 18) - lh) / 24, M = 0.9856 * t - 3.289;
+    let L = M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634; L = ((L % 360) + 360) % 360;
+    let RA = Math.atan(0.91764 * Math.tan(L * rad)) / rad; RA = ((RA % 360) + 360) % 360;
+    RA = (RA + (Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90)) / 15;
+    const sinDec = 0.39782 * Math.sin(L * rad), cosDec = Math.cos(Math.asin(sinDec));
+    const cosH = (Math.cos(zenith * rad) - sinDec * Math.sin(LAT * rad)) / (cosDec * Math.cos(LAT * rad));
+    if (cosH > 1 || cosH < -1) return null;
+    const H = (rising ? 360 - Math.acos(cosH) / rad : Math.acos(cosH) / rad) / 15;
+    const UT = (((H + RA - 0.06571 * t - 6.622) - lh) % 24 + 24) % 24;
+    return jlm(new Date(Date.UTC(y, m - 1, d) + UT * 36e5)).min;
+  }
+  function zmanimFor(dayIdx) {
+    const now = jlm(), delta = (dayIdx - now.wd + 7) % 7;
+    const t = new Date(Date.UTC(now.y, now.m - 1, now.d + delta));
+    const y = t.getUTCFullYear(), m = t.getUTCMonth() + 1, d = t.getUTCDate();
+    return { netz: sun(y, m, d, true, 90.833), shkia: sun(y, m, d, false, 90.833), tzeit: sun(y, m, d, false, 98.5), delta, date: t };
+  }
+  const fmt = m => m == null ? '--:--' : String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, '0') + ':' + String(((m % 60) + 60) % 60).padStart(2, '0');
+  function pMin(p, z) {
+    if (p.mode === 'sunset') return z.shkia == null ? null : z.shkia + (+p.offset || 0);
+    if (p.mode === 'sunrise') return z.netz == null ? null : z.netz + (+p.offset || 0);
+    const m = /^(\d{1,2}):(\d{2})$/.exec(p.time || ''); return m ? +m[1] * 60 + +m[2] : null;
+  }
+  function relLabel(p) {
+    const o = +p.offset || 0, n = Math.abs(o);
+    const ref = p.mode === 'sunset' ? 'השקיעה' : 'הנץ';
+    if (o === 0) return p.mode === 'sunset' ? 'בשקיעה' : 'בנץ החמה (ותיקין)';
+    return `${n} דק׳ ${o < 0 ? 'לפני' : 'אחרי'} ${ref}`;
+  }
+  function daysLabel(days) {
+    const ds = [...new Set(days || [])].filter(d => d >= 0 && d <= 6).sort();
+    if (ds.length === 7) return 'כל יום';
+    if (!ds.length) return '—';
+    const contiguous = ds.every((d, i) => i === 0 || d === ds[i - 1] + 1);
+    const nm = d => d === 6 ? 'שבת' : DS[d];
+    if (ds.length === 1) return d0(ds[0]);
+    if (contiguous && ds.length > 2) return `${nm(ds[0])}–${nm(ds[ds.length - 1])}`;
+    return ds.map(nm).join(', ');
+    function d0(d) { return d === 6 ? 'שבת' : 'יום ' + DAYS[d]; }
+  }
+  function ago(ts) {
+    if (!ts) return null;
+    const days = Math.floor((Date.now() - ts) / 864e5);
+    return { text: days <= 0 ? 'אומת היום' : days === 1 ? 'אומת אתמול' : `אומת לפני ${days} ימים`, stale: days > 60 };
+  }
+
+  // ---------- links ----------
+  function navLinks(s) {
+    const hasLL = typeof s.lat === 'number' && typeof s.lng === 'number';
+    const q = `${s.address || s.name}, בת ים`;
+    const waze = hasLL ? `https://waze.com/ul?ll=${s.lat},${s.lng}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`;
+    const gm = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(hasLL ? `${s.lat},${s.lng}` : q)}`;
+    return h('div', { class: 'nav' },
+      h('a', { class: 'waze', href: waze, target: '_blank', rel: 'noopener', text: 'ניווט ב-Waze' }),
+      h('a', { href: gm, target: '_blank', rel: 'noopener', text: 'Google Maps' }));
+  }
+  function parseCoords(str) {
+    if (!str.trim()) return { lat: null, lng: null };
+    const m = /(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(str);
+    if (!m) return { error: 'לא זיהינו קואורדינטות. הדביקו בצורה 32.0154, 34.7489 או קישור מגוגל מפות.' };
+    const lat = +m[1], lng = +m[2];
+    if (lat < 31.95 || lat > 32.08 || lng < 34.70 || lng > 34.82) return { error: 'המיקום שהודבק לא נמצא בבת ים. בדקו את הקואורדינטות.' };
+    return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+  }
+
+  // ---------- header ----------
+  function renderHeader() {
+    const z = zmanimFor(jlm().wd);
+    $('z-netz').textContent = fmt(z.netz); $('z-shkia').textContent = fmt(z.shkia); $('z-tzeit').textContent = fmt(z.tzeit);
+    try { $('heb-date').textContent = new Intl.DateTimeFormat('he-u-ca-hebrew', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch (e) {}
+    $('greg-date').textContent = 'יום ' + DAYS[jlm().wd] + ', ' + new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  }
+
+  // ---------- views ----------
+  const ready = () => S.loaded.s && S.loaded.p;
+  function stateBox() {
+    if (S.noDb) return h('div', { class: 'empty' }, h('h2', { text: 'הנתונים לא זמינים כאן' }), h('p', { text: 'כדי לראות ולהוסיף מניינים צריך לפתוח את הדף כשאתם מחוברים ל-claude.ai.' }));
+    if (!ready()) return h('div', { class: 'empty' }, h('h2', { text: S.timedOut ? 'אין חיבור למאגר עדיין' : 'טוען מניינים…' }),
+      h('p', { text: S.timedOut ? 'ממשיכים לנסות להתחבר. אם זה נמשך, בדקו את החיבור לאינטרנט.' : 'רגע אחד.' }));
+    return null;
+  }
+  function emptyAdd(title, text) {
+    return h('div', { class: 'empty' }, h('h2', { text: title }), h('p', { text }),
+      S.canWrite !== false ? h('button', { class: 'btn', type: 'button', text: 'הוספת בית כנסת או מניין', onclick: () => setTab('add') }) : null);
+  }
+  function matches(s, q) {
+    if (!q) return true;
+    return [s.name, s.address, s.hood, s.nusach].some(v => (v || '').includes(q));
+  }
+
+  function renderDayChips() {
+    const now = jlm(), box = $('day-chips'); box.replaceChildren();
+    for (let i = 0; i < 7; i++) {
+      const idx = (now.wd + i) % 7;
+      box.append(h('button', { class: 'chip', type: 'button', 'aria-pressed': String(S.day === idx), onclick: () => { S.day = idx; renderTimes(); } },
+        i === 0 ? 'היום' : i === 1 ? 'מחר' : DAYS[idx], h('small', { text: i <= 1 ? DAYS[idx] : '' })));
+    }
+    const tb = $('type-chips'); tb.replaceChildren();
+    ['הכל', ...TYPES].forEach(t => tb.append(h('button', { class: 'chip', type: 'button', 'aria-pressed': String(S.type === t), text: t, onclick: () => { S.type = t; renderTimes(); } })));
+  }
+
+  function renderTimes() {
+    renderDayChips();
+    const out = $('times-out'); out.replaceChildren();
+    const sb = stateBox(); if (sb) return out.append(sb);
+    const z = zmanimFor(S.day), isToday = z.delta === 0, nowMin = jlm().min;
+    const rows = S.prayers
+      .filter(p => S.syn.has(p.synId) && (p.days || []).includes(S.day))
+      .filter(p => S.type === 'הכל' || p.type === S.type || (S.type !== 'קבלת שבת' && p.type === 'מנחה וערבית' && (S.type === 'מנחה' || S.type === 'ערבית')))
+      .filter(p => matches(S.syn.get(p.synId), S.qt))
+      .map(p => ({ p, s: S.syn.get(p.synId), m: pMin(p, z) }))
+      .filter(r => r.m != null)
+      .sort((a, b) => a.m - b.m || a.s.name.localeCompare(b.s.name, 'he'));
+    if (!S.prayers.length && !S.syn.size) return out.append(emptyAdd('עדיין אין כאן מניינים', 'האפליקציה נבנית מהקהילה. מכירים בית כנסת בבת ים? הוסיפו אותו ואת זמני התפילה שלו, וכולם יוכלו למצוא מניין.'));
+    if (!rows.length) return out.append(emptyAdd(`לא נמצאו מניינים ליום ${DAYS[S.day]}`, S.qt || S.type !== 'הכל' ? 'נסו לנקות את החיפוש או לבחור סוג תפילה אחר.' : 'יודעים על מניין ביום הזה? הוסיפו אותו.'));
+    const list = h('div', { class: 'list' });
+    let nextMarked = false;
+    for (const r of rows) {
+      const past = isToday && r.m < nowMin - 2;
+      const next = isToday && !past && !nextMarked; if (next) nextMarked = true;
+      const v = ago(r.p.verifiedAt);
+      list.append(h('div', { class: 'row' + (past ? ' past' : '') + (next ? ' next' : '') },
+        h('div', { class: 't' }, next ? h('span', { class: 'next-flag', text: 'המניין הבא' }) : null, h('strong', { text: fmt(r.m) }), r.p.mode !== 'fixed' ? h('small', { text: relLabel(r.p) }) : null),
+        h('div', { class: 'main' },
+          h('span', { class: 'pill', text: r.p.type }),
+          h('button', { class: 'name', type: 'button', text: r.s.name, onclick: () => openSyn(r.s.id) }),
+          h('div', { class: 'meta', text: [r.s.address, r.s.hood, r.s.nusach && 'נוסח ' + r.s.nusach].filter(Boolean).join(' · ') }),
+          r.p.note ? h('div', { class: 'meta', text: r.p.note }) : null,
+          v ? h('div', { class: 'verified' + (v.stale ? ' stale' : ''), text: v.text + (v.stale ? ' · כדאי לוודא' : '') }) : null),
+        navLinks(r.s)));
+    }
+    out.append(list);
+  }
+
+  function armDelete(btn, fn) {
+    if (btn.classList.contains('armed')) return fn();
+    btn.classList.add('armed'); const old = btn.textContent; btn.textContent = 'לחצו שוב למחיקה';
+    setTimeout(() => { btn.classList.remove('armed'); btn.textContent = old; }, 4000);
+  }
+
+  function renderSyn(flashId) {
+    const out = $('syn-out'); out.replaceChildren();
+    const sb = stateBox(); if (sb) return out.append(sb);
+    const syns = [...S.syn.values()].filter(s => matches(s, S.qs)).sort((a, b) => a.name.localeCompare(b.name, 'he'));
+    if (!S.syn.size) return out.append(emptyAdd('עדיין אין בתי כנסת ברשימה', 'הוסיפו את בית הכנסת הראשון: שם, כתובת וזמני תפילה. הניווט בוויז ובגוגל נוצר אוטומטית מהכתובת.'));
+    if (!syns.length) return out.append(emptyAdd('לא נמצא בית כנסת', 'נסו מילת חיפוש אחרת, או הוסיפו את בית הכנסת אם הוא חסר.'));
+    const z = zmanimFor(jlm().wd), canW = S.canWrite !== false;
+    const order = t => { const i = TYPES.indexOf(t); return i < 0 ? 99 : i; };
+    const box = h('div', { class: 'cards' });
+    for (const s of syns) {
+      const ps = S.prayers.filter(p => p.synId === s.id).sort((a, b) => order(a.type) - order(b.type) || Math.min(...(a.days || [9])) - Math.min(...(b.days || [9])) || (pMin(a, z) ?? 0) - (pMin(b, z) ?? 0));
+      const sched = ps.length ? h('div', { class: 'sched-wrap' }, h('table', { class: 'sched' },
+        h('thead', {}, h('tr', {}, h('th', { text: 'תפילה' }), h('th', { text: 'ימים' }), h('th', { text: 'שעה' }), h('th', { text: '' }))),
+        h('tbody', {}, ps.map(p => {
+          const v = ago(p.verifiedAt);
+          return h('tr', {},
+            h('td', {}, h('strong', { text: p.type }), p.note ? h('div', { class: 'meta', text: p.note }) : null),
+            h('td', { text: daysLabel(p.days) }),
+            h('td', { class: 'time' }, p.mode === 'fixed' ? fmt(pMin(p, z)) : relLabel(p), p.mode !== 'fixed' ? h('small', { text: 'היום ' + fmt(pMin(p, z)) }) : null),
+            h('td', {}, h('div', { class: 'acts' },
+              v ? h('span', { class: 'verified' + (v.stale ? ' stale' : ''), text: v.text }) : null,
+              canW ? h('button', { class: 'mini', type: 'button', text: 'הזמן נכון ✓', title: 'אישור שהזמן עדיין נכון', onclick: () => verify(p) }) : null,
+              canW ? h('button', { class: 'mini', type: 'button', text: 'עריכה', onclick: () => editPrayer(p) }) : null,
+              canW ? h('button', { class: 'mini danger', type: 'button', text: 'מחיקה', onclick: e => armDelete(e.currentTarget, () => delPrayer(p)) }) : null)));
+        })))) : h('p', { class: 'empty-sched', text: 'עדיין לא הוזנו זמני תפילה לבית הכנסת הזה.' });
+      box.append(h('article', { class: 'card' + (flashId === s.id ? ' flash' : ''), id: 'syn-' + s.id },
+        h('div', { class: 'card-head' },
+          h('div', { class: 'main' }, h('h3', { text: s.name }),
+            h('div', { class: 'meta', text: [s.address, s.hood].filter(Boolean).join(' · ') }),
+            s.nusach ? h('span', { class: 'pill', text: 'נוסח ' + s.nusach }) : null),
+          navLinks(s)),
+        s.notes ? h('p', { class: 'notes', text: s.notes }) : null,
+        sched,
+        h('div', { class: 'card-foot' },
+          h('span', {}, s.createdBy ? ['נוסף על ידי ', h('span', { 'data-uid': s.createdBy, text: 'משתמש' })] : null),
+          canW ? h('div', { class: 'acts' },
+            h('button', { class: 'mini', type: 'button', text: '+ מניין לבית הכנסת', onclick: () => { resetPForm(); $('p-syn').value = s.id; setTab('add'); $('p-type').focus(); } }),
+            h('button', { class: 'mini', type: 'button', text: 'עריכת פרטים', onclick: () => editSyn(s) }),
+            h('button', { class: 'mini danger', type: 'button', text: 'מחיקת בית הכנסת', onclick: e => armDelete(e.currentTarget, () => delSyn(s)) })) : null)));
+    }
+    out.append(box);
+    resolveNames();
+    if (flashId) { const el = document.getElementById('syn-' + flashId); if (el) el.scrollIntoView({ block: 'center' }); }
+  }
+
+  async function resolveNames() {
+    if (!S.user) return;
+    const els = [...document.querySelectorAll('[data-uid]')]; if (!els.length) return;
+    const ps = await S.user.profiles([...new Set(els.map(e => e.dataset.uid))]);
+    els.forEach(e => { const p = ps[e.dataset.uid]; e.textContent = (p && p.name) || 'משתמש בקהילה'; });
+  }
+
+  function openSyn(id) { S.qs = ''; $('q-syn').value = ''; setTab('syn', id); }
+
+  function renderForms() {
+    const locked = S.canWrite === false || S.noDb;
+    $('add-locked').hidden = !locked; $('forms').hidden = locked;
+    if (S.noDb) $('add-locked-msg').textContent = 'כדי להוסיף מידע צריך לפתוח את הדף כשאתם מחוברים ל-claude.ai.';
+    const sel = $('p-syn');
+    let cur = sel.value;
+    if (S.pendingSyn && S.syn.has(S.pendingSyn)) { cur = S.pendingSyn; S.pendingSyn = null; } sel.replaceChildren(h('option', { value: '', text: S.syn.size ? 'בחרו בית כנסת' : 'הוסיפו קודם בית כנסת' }));
+    [...S.syn.values()].sort((a, b) => a.name.localeCompare(b.name, 'he')).forEach(s => sel.append(h('option', { value: s.id, text: s.name + (s.address ? ' — ' + s.address : '') })));
+    if (cur && S.syn.has(cur)) sel.value = cur;
+  }
+
+  function setTab(t, flashId) {
+    S.tab = t;
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    $('view-times').hidden = t !== 'times'; $('view-syn').hidden = t !== 'syn'; $('view-add').hidden = t !== 'add';
+    if (t === 'times') renderTimes(); else if (t === 'syn') renderSyn(flashId); else renderForms();
+    try { localStorage.setItem('minyan-tab', t); } catch (e) {}
+  }
+  function renderAll() { renderBanner(); if (S.tab === 'times') renderTimes(); else if (S.tab === 'syn') renderSyn(); renderForms(); }
+
+  function renderBanner() {
+    const b = $('banner');
+    if (S.canWrite === false && !S.noDb) { b.hidden = false; b.dataset.kind = 'info'; b.textContent = 'יש לך הרשאת צפייה בלבד. כדי להוסיף או לעדכן זמנים, בקשו מבעל הדף הרשאת “משתתף”.'; }
+    else b.hidden = true;
+  }
+
+  let toastT;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+
+  function handleErr(e, errEl) {
+    const code = e && e.code;
+    let msg = 'השמירה נכשלה. נסו שוב בעוד רגע.';
+    if (code === 'invalid_argument') { if (S.canWrite !== true) { S.canWrite = false; renderAll(); } msg = 'אין לך הרשאה לשמור שינויים בדף הזה.'; }
+    else if (code === 'quota_exceeded') msg = 'המאגר מלא. צריך למחוק רשומות ישנות לפני שמוסיפים חדשות.';
+    else if (code === 'resource_exhausted') msg = 'יותר מדי פעולות ברצף. חכו כמה שניות ונסו שוב.';
+    else if (code === 'revoked' || code === 'not_granted') msg = 'הגישה לנתונים הופסקה. רעננו את הדף.';
+    if (errEl) errEl.textContent = msg; else toast(msg);
+  }
+
+  // ---------- writes ----------
+  async function verify(p) {
+    try { await S.db.doc('prayers/' + p.id).update({ verifiedAt: Date.now(), verifiedBy: S.meId }); toast('תודה! הזמן סומן כמאומת.'); }
+    catch (e) { handleErr(e); }
+  }
+  async function delPrayer(p) {
+    try { await S.db.doc('prayers/' + p.id).delete(); toast('המניין נמחק.'); } catch (e) { handleErr(e); }
+  }
+  async function delSyn(s) {
+    try {
+      for (const p of S.prayers.filter(p => p.synId === s.id)) await S.db.doc('prayers/' + p.id).delete();
+      await S.db.doc('synagogues/' + s.id).delete(); toast('בית הכנסת נמחק.');
+    } catch (e) { handleErr(e); }
+  }
+
+  function editSyn(s) {
+    S.editSyn = s.id; setTab('add');
+    $('s-name').value = s.name || ''; $('s-address').value = s.address || ''; $('s-hood').value = s.hood || '';
+    $('s-nusach').value = s.nusach || ''; $('s-notes').value = s.notes || '';
+    $('s-coords').value = typeof s.lat === 'number' ? `${s.lat}, ${s.lng}` : '';
+    $('syn-form').classList.add('editing'); $('syn-form-title').textContent = 'עריכת ' + s.name;
+    $('s-submit').textContent = 'שמירת השינויים'; $('s-cancel').hidden = false; $('s-err').textContent = ''; $('s-name').focus();
+  }
+  function resetSForm() {
+    S.editSyn = null; $('syn-form').reset(); $('syn-form').classList.remove('editing');
+    $('syn-form-title').textContent = 'בית כנסת חדש'; $('s-submit').textContent = 'הוספת בית הכנסת'; $('s-cancel').hidden = true; $('s-err').textContent = '';
+  }
+  $('s-cancel').addEventListener('click', resetSForm);
+
+  $('syn-form').addEventListener('submit', async e => {
+    e.preventDefault(); const err = $('s-err'); err.textContent = '';
+    if (!S.db) return;
+    const name = $('s-name').value.trim(), address = $('s-address').value.trim();
+    if (!name) { err.textContent = 'חסר שם לבית הכנסת.'; return $('s-name').focus(); }
+    if (!address) { err.textContent = 'חסרה כתובת. בלעדיה אי אפשר לנווט.'; return $('s-address').focus(); }
+    const c = parseCoords($('s-coords').value); if (c.error) { err.textContent = c.error; return $('s-coords').focus(); }
+    const data = { name, address, hood: $('s-hood').value.trim(), nusach: $('s-nusach').value, notes: $('s-notes').value.trim(), lat: c.lat, lng: c.lng, updatedAt: Date.now(), updatedBy: S.meId };
+    const btn = $('s-submit'); btn.disabled = true;
+    try {
+      if (S.editSyn) { const id = S.editSyn; await S.db.doc('synagogues/' + id).update(data); resetSForm(); toast('הפרטים עודכנו.'); setTab('syn', id); }
+      else {
+        const ref = await S.db.collection('synagogues').add({ ...data, createdAt: Date.now(), createdBy: S.meId });
+        resetSForm(); S.pendingSyn = ref.id; toast('בית הכנסת נוסף. עכשיו הוסיפו לו זמני תפילה.');
+        renderForms(); $('p-syn').value = ref.id; $('p-type').focus();
+      }
+    } catch (ex) { handleErr(ex, err); }
+    finally { btn.disabled = false; }
+  });
+
+  // prayer form
+  TYPES.forEach(t => $('p-type').append(h('option', { value: t, text: t })));
+  for (let i = 0; i < 7; i++) $('p-days').append(h('input', { type: 'checkbox', id: 'pd' + i, value: String(i) }), h('label', { for: 'pd' + i, text: DS[i], title: DAYS[i] }));
+  document.querySelectorAll('.quick .mini').forEach(b => b.addEventListener('click', () => {
+    const set = b.dataset.q ? b.dataset.q.split(',').map(Number) : [];
+    for (let i = 0; i < 7; i++) $('pd' + i).checked = set.includes(i);
+  }));
+  function syncMode() { const fixed = $('p-mode').value === 'fixed'; $('p-fixed').hidden = !fixed; $('p-rel').hidden = fixed; }
+  $('p-mode').addEventListener('change', syncMode);
+
+  function editPrayer(p) {
+    S.editP = p.id; setTab('add');
+    $('p-syn').value = p.synId; $('p-type').value = p.type; $('p-mode').value = p.mode || 'fixed'; syncMode();
+    $('p-time').value = p.time || ''; $('p-offset').value = Math.abs(+p.offset || 0); $('p-dir').value = (+p.offset || 0) > 0 ? '1' : '-1';
+    for (let i = 0; i < 7; i++) $('pd' + i).checked = (p.days || []).includes(i);
+    $('p-note').value = p.note || '';
+    $('p-form').classList.add('editing'); $('p-form-title').textContent = 'עריכת מניין';
+    $('p-submit').textContent = 'שמירת השינויים'; $('p-cancel').hidden = false; $('p-err').textContent = '';
+    $('p-form').scrollIntoView({ block: 'start' });
+  }
+  function resetPForm() {
+    S.editP = null; const keepSyn = $('p-syn').value; $('p-form').reset(); $('p-syn').value = keepSyn; syncMode();
+    $('p-form').classList.remove('editing'); $('p-form-title').textContent = 'מניין חדש';
+    $('p-submit').textContent = 'הוספת המניין'; $('p-cancel').hidden = true; $('p-err').textContent = '';
+  }
+  $('p-cancel').addEventListener('click', resetPForm);
+
+  $('p-form').addEventListener('submit', async e => {
+    e.preventDefault(); const err = $('p-err'); err.textContent = '';
+    if (!S.db) return;
+    const synId = $('p-syn').value, mode = $('p-mode').value;
+    if (!synId) { err.textContent = 'בחרו בית כנסת. אם הוא לא ברשימה, הוסיפו אותו בטופס השכן.'; return $('p-syn').focus(); }
+    const days = []; for (let i = 0; i < 7; i++) if ($('pd' + i).checked) days.push(i);
+    const data = { synId, type: $('p-type').value, mode, days, note: $('p-note').value.trim(), time: null, offset: null, verifiedAt: Date.now(), verifiedBy: S.meId, updatedAt: Date.now() };
+    if (mode === 'fixed') { data.time = $('p-time').value; if (!/^\d{2}:\d{2}$/.test(data.time)) { err.textContent = 'חסרה שעה.'; return $('p-time').focus(); } }
+    else { const n = parseInt($('p-offset').value, 10); if (isNaN(n) || n < 0 || n > 180) { err.textContent = 'מספר הדקות צריך להיות בין 0 ל-180.'; return $('p-offset').focus(); } data.offset = n * +$('p-dir').value; }
+    if (!days.length) { err.textContent = 'סמנו לפחות יום אחד.'; return; }
+    const btn = $('p-submit'); btn.disabled = true;
+    try {
+      if (S.editP) { await S.db.doc('prayers/' + S.editP).update(data); toast('המניין עודכן.'); }
+      else { await S.db.collection('prayers').add({ ...data, createdAt: Date.now(), createdBy: S.meId }); toast('המניין נוסף. תודה!'); }
+      resetPForm();
+    } catch (ex) { handleErr(ex, err); }
+    finally { btn.disabled = false; }
+  });
+
+  // ---------- wiring ----------
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $('q-times').addEventListener('input', e => { S.qt = e.target.value.trim(); renderTimes(); });
+  $('q-syn').addEventListener('input', e => { S.qs = e.target.value.trim(); renderSyn(); });
+
+  S.day = jlm().wd;
+  renderHeader(); syncMode();
+  let startTab = 'times'; try { const t = localStorage.getItem('minyan-tab'); if (t === 'syn' || t === 'times') startTab = t; } catch (e) {}
+  setTab(startTab);
+  setInterval(() => { renderHeader(); if (S.tab === 'times' && document.activeElement?.id !== 'q-times') renderTimes(); }, 60000);
+
+  async function boot() {
+    const claude = window.claude;
+    if (!claude || !claude.use) { S.noDb = true; renderAll(); return; }
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    S.user = user;
+    if (!db) { S.noDb = true; renderAll(); return; }
+    S.db = db;
+    if (user) {
+      S.meId = await user.id();
+      const cw = await user.can('data.write'); if (cw !== null) S.canWrite = cw;
+    }
+    const timer = setTimeout(() => { if (!ready()) { S.timedOut = true; renderAll(); } }, 10000);
+    const done = () => { if (ready()) clearTimeout(timer); };
+    const onErr = e => { clearTimeout(timer); S.timedOut = true; S.loaded.s = S.loaded.s; renderAll(); console.warn(e); };
+    db.collection('synagogues').onSnapshot(snap => {
+      S.syn = new Map(snap.docs.map(d => [d.id, { id: d.id, ...d.data() }]));
+      if (!snap.metadata.fromCache) S.loaded.s = true; else if (snap.size) S.loaded.s = true;
+      done(); renderAll();
+    }, onErr);
+    db.collection('prayers').onSnapshot(snap => {
+      S.prayers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache || snap.size) S.loaded.p = true;
+      done(); renderAll();
+    }, onErr);
+  }
+  boot();
+})();
+</script>

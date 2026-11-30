@@ -1,0 +1,15 @@
+node_modules/
+app/dist/
+app/android/app/build/
+app/android/build/
+app/android/.gradle/
+app/android/local.properties
+app/ios/App/Pods/
+app/ios/App/App/public/
+app/android/app/src/main/assets/public/
+# מפתח החתימה וסיסמאות - לעולם לא לעלות ל-GitHub
+signing/
+*.jks
+*.keystore
+install/*.zip
+.DS_Store

@@ -1,0 +1,30 @@
+{
+  "name": "מניינים בבת ים",
+  "short_name": "מניינים בת ים",
+  "description": "זמני תפילות, שיעורי תורה, בתי כנסת וזמני היום בבת ים",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F2D5C",
+  "theme_color": "#0F2D5C",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

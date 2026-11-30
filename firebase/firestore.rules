@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isEditor() { return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/editors/$(request.auth.uid))); }
+
+    // בתי כנסת, מניינים ושיעורי תורה: כל אחד יכול לקרוא, רק עורכים מאושרים יכולים לשנות
+    match /synagogues/{id} {
+      allow read: if true;
+      allow create, update: if isEditor()
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.prayers is list && request.resource.data.prayers.size() < 80
+        && (!('lessons' in request.resource.data) || (request.resource.data.lessons is list && request.resource.data.lessons.size() < 60));
+      allow delete: if isEditor();
+    }
+
+    // עורכים מאושרים: רק מנהל מוסיף או מסיר
+    match /editors/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // מנהלים: נקבעים ידנית במסוף Firebase בלבד
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // בקשות הרשאה: כל משתמש רשום יוצר בקשה אחת לעצמו, המנהל מאשר או דוחה
+    match /requests/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+  }
+}

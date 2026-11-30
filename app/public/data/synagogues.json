@@ -1,0 +1,3569 @@
+[
+ {
+  "id": "k0a030b98f4",
+  "name": "אברהם בינימין שעשוע",
+  "nusach": "עדות המזרח",
+  "address": "הלפר 22",
+  "lat": 32.0279708,
+  "lng": 34.7454108,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     1,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:40",
+    "note": "שני וחמישי",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -10,
+    "id": "p3"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 20,
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -20,
+    "id": "p5"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אברהם-בינימין-שעשוע/"
+ },
+ {
+  "id": "k6b727e9480",
+  "name": "אגודת נצח",
+  "nusach": "תימן בלדי",
+  "address": "בת ים",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אגודת-נצח/"
+ },
+ {
+  "id": "kf1748b7205",
+  "name": "אהבה ואחווה",
+  "nusach": "ירושלמי",
+  "address": "ניצנה 16",
+  "lat": 32.0254184,
+  "lng": 34.7592607,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:45",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "17:10",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "28/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אהבה-ואחווה-6/"
+ },
+ {
+  "id": "k531ee10613",
+  "name": "אהבת ישראל",
+  "nusach": "ספרד",
+  "address": "פנקס 2",
+  "lat": 32.0187404,
+  "lng": 34.7468872,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p1"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אהבת-ישראל-4/"
+ },
+ {
+  "id": "k24a00e1eb3",
+  "name": "אוהל אברהם",
+  "nusach": "עדות המזרח",
+  "address": "הצנחנים",
+  "lat": 32.029403,
+  "lng": 34.75891,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/בית-כנסת-אוהל-אברהם/"
+ },
+ {
+  "id": "k323e72b3a7",
+  "name": "אוהל משה",
+  "nusach": "עדות המזרח",
+  "address": "דליה 23",
+  "lat": 32.0062813,
+  "lng": 34.7566609,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     1,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:15",
+    "note": "שני וחמישי",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:10",
+    "note": "ראש חודש",
+    "id": "p3"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "18:30",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:15",
+    "id": "p5"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p6"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "21/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/1228151-0/"
+ },
+ {
+  "id": "k5b1b64c425",
+  "name": "אוהל ששון",
+  "nusach": "יוצאי לוב (טריפוליטאים)",
+  "address": "החרמון 4",
+  "lat": 32.00979,
+  "lng": 34.76058,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -18,
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 10,
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p4"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/75643192/"
+ },
+ {
+  "id": "k0e8c07e9cd",
+  "name": "אור הגאולה",
+  "nusach": "אשכנז",
+  "address": "העבודה 27 27",
+  "lat": 32.0073619,
+  "lng": 34.7620912,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אור-הגאולה/"
+ },
+ {
+  "id": "ka88d024d59",
+  "name": "אור החמה-היכל הקודש",
+  "nusach": "עדות המזרח",
+  "address": "הנביאים 50",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:15",
+    "id": "p1"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אור-החמה-היכל-הקודש/"
+ },
+ {
+  "id": "k48c2d3a58d",
+  "name": "אור חדש",
+  "nusach": "עדות המזרח",
+  "address": "אנה פרנק 16",
+  "lat": 32.005926,
+  "lng": 34.754173,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "16:20",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -10,
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "07:45",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "31/12/24",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/28784671/"
+ },
+ {
+  "id": "keea9b85f76",
+  "name": "אור ישראל",
+  "nusach": "עדות המזרח",
+  "address": "גבעתי 6",
+  "lat": 32.0149928,
+  "lng": 34.7473294,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "12:45",
+    "id": "p1"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אור-ישראל-5/"
+ },
+ {
+  "id": "k7160cf7933",
+  "name": "אורות התורה",
+  "nusach": "עדות המזרח",
+  "address": "מהוליבר",
+  "lat": 32.006579,
+  "lng": 34.751035,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "sunrise",
+    "offset": -40,
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:30",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:20",
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:15",
+    "id": "p5"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "12:15",
+    "id": "p6"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:00",
+    "id": "p7"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -30,
+    "id": "p8"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 20,
+    "id": "p9"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אורות-התורה/"
+ },
+ {
+  "id": "k2da5f4738e",
+  "name": "אחדות בני ישראל",
+  "nusach": "",
+  "address": "ירושלים 42",
+  "lat": 32.0258099,
+  "lng": 34.7491127,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/אחדות-בני-ישראל/"
+ },
+ {
+  "id": "kc33997f3a2",
+  "name": "באבוב",
+  "nusach": "חסידי",
+  "address": "האדמו\"ר מבאבוב 12",
+  "lat": 32.0092771,
+  "lng": 34.7521439,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:30",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:15",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:15",
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:20",
+    "id": "p5"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:05",
+    "id": "p6"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "14:45",
+    "id": "p7"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 30,
+    "id": "p8"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "00:05",
+    "id": "p9"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 60,
+    "id": "p10"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "20:05",
+    "id": "p11"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "21:05",
+    "id": "p12"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "21:35",
+    "id": "p13"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "22:05",
+    "id": "p14"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "23:05",
+    "id": "p15"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 30,
+    "id": "p16"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:30",
+    "id": "p17"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:00",
+    "id": "p18"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 30,
+    "id": "p19"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "14/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/6174948/"
+ },
+ {
+  "id": "k68891b0322",
+  "name": "בית אל",
+  "nusach": "יוצאי לוב (טריפוליטאים)",
+  "address": "בן ציון ישראל 15",
+  "lat": 32.0158839,
+  "lng": 34.7468109,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/בית-אל-14/"
+ },
+ {
+  "id": "kd67816b376",
+  "name": "בית חב״ד טיילת בת ים",
+  "nusach": "חב\"ד",
+  "address": "דרך בן גוריון 61",
+  "lat": 32.0240815,
+  "lng": 34.7404278,
+  "phone": "0555606820",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:00",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "18:30",
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:00",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:30",
+    "id": "p4"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/1231712-0/"
+ },
+ {
+  "id": "k4cd01fc334",
+  "name": "בית יעקב",
+  "nusach": "ספרד",
+  "address": "סמטת הכרמל 4",
+  "lat": 32.0114615,
+  "lng": 34.7604395,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "24/02/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/בית-יעקב-4/"
+ },
+ {
+  "id": "k2841c44f25",
+  "name": "בית יעקב",
+  "nusach": "ספרד",
+  "address": "סמטת אופיר 6",
+  "lat": 32.0206227,
+  "lng": 34.7572582,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "05/04/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/בית-יעקב-6/"
+ },
+ {
+  "id": "k7c96694371",
+  "name": "בית מדרש לתורה ולתפילה אבי בעזרי",
+  "nusach": "עדות המזרח",
+  "address": "אהוד קינמון 13-15",
+  "lat": 32.009775,
+  "lng": 34.7494648,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "08:10",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "12:50",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "14:35",
+    "id": "p3"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "17:00",
+    "id": "p4"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/1225426-0/"
+ },
+ {
+  "id": "k44709fe0ff",
+  "name": "בית עובדיה",
+  "nusach": "ירושלמי",
+  "address": "יוספטל 78",
+  "lat": 32.016093,
+  "lng": 34.7505535,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/בית-עובדיה/"
+ },
+ {
+  "id": "k19522970b5",
+  "name": "בת קול",
+  "nusach": "ירושלמי",
+  "address": "ניסנבאום 66",
+  "lat": 32.0131458,
+  "lng": 34.7527554,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "sunrise",
+    "offset": -30,
+    "id": "p1"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 40,
+    "id": "p2"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -30,
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p4"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "10/11/25",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/1306403/"
+ },
+ {
+  "id": "kfd24ad34b9",
+  "name": "האוהל",
+  "nusach": "אשכנז",
+  "address": "סמטת הורדים",
+  "lat": 32.017368,
+  "lng": 34.756495,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:00",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -20,
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 20,
+    "id": "p3"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 10,
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p5"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/האוהל-2/"
+ },
+ {
+  "id": "k6dd8ee0e6b",
+  "name": "היושבת בגנים",
+  "nusach": "ספרד",
+  "address": "ארלוזורוב 83",
+  "lat": 32.025003,
+  "lng": 34.744252,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "08:30",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:16",
+    "id": "p3"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "20:10",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:30",
+    "id": "p5"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "20:00",
+    "id": "p6"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "18:30",
+    "id": "p7"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/היושבת-בגנים/"
+ },
+ {
+  "id": "kf721867281",
+  "name": "היכל אליהו",
+  "nusach": "מרוקו",
+  "address": "הנרייטה סולד 4",
+  "lat": 32.016957,
+  "lng": 34.7611726,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:00",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -20,
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "tzeit",
+    "offset": 0,
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "19/08/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/היכל-אליהו-4/"
+ },
+ {
+  "id": "k381eec200f",
+  "name": "היכל הקודש",
+  "nusach": "חסידי",
+  "address": "ויצמן 56",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:45",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "23/08/25",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/היכל-הקודש/"
+ },
+ {
+  "id": "k688f3ee581",
+  "name": "היכל יעקב",
+  "nusach": "אשכנז",
+  "address": "סוקולוב 11",
+  "lat": 32.02484530646659,
+  "lng": 34.742151126265526,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:30",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "16:15",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "18:30",
+    "id": "p3"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "19:00",
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p5"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/50933804/"
+ },
+ {
+  "id": "k2d6fb4883f",
+  "name": "היכל צבי",
+  "nusach": "ירושלמי",
+  "address": "הרצל 58",
+  "lat": 32.0246737,
+  "lng": 34.7431808,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:30",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:10",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:15",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/היכל-צבי-3/"
+ },
+ {
+  "id": "k6739c986ff",
+  "name": "הראל -בוכרים",
+  "nusach": "ירושלמי",
+  "address": "סימטת כובשי החרמון 4",
+  "lat": 32.0100133,
+  "lng": 34.760554,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -25,
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "tzeit",
+    "offset": 0,
+    "id": "p3"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:30",
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:15",
+    "id": "p5"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -120,
+    "id": "p6"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "havdalah",
+    "offset": -12,
+    "id": "p7"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "08/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/49527451/"
+ },
+ {
+  "id": "k56a2d9abf2",
+  "name": "זכור לאברהם",
+  "nusach": "ירושלמי",
+  "address": "העבודה",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/זכור-לאברהם/"
+ },
+ {
+  "id": "kb2330f96cb",
+  "name": "זכרון משה",
+  "nusach": "עדות המזרח",
+  "address": "שמחה הולצברג",
+  "lat": 32.0308982,
+  "lng": 34.7470459,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "sunrise",
+    "offset": -46,
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -40,
+    "id": "p3"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "winter",
+    "mode": "candles",
+    "offset": -80,
+    "id": "p4"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "winter",
+    "mode": "candles",
+    "offset": -25,
+    "id": "p5"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p6"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/זכרון-משה-3/"
+ },
+ {
+  "id": "k2d30be2928",
+  "name": "חב ד",
+  "nusach": "חב\"ד",
+  "address": "בת ים",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "09:12",
+    "id": "p1"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/חב-ד/"
+ },
+ {
+  "id": "k4bba40477f",
+  "name": "חיים שאל",
+  "nusach": "עדות המזרח",
+  "address": "ניסינבאום 29",
+  "lat": 32.0120443,
+  "lng": 34.7520358,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "12:50",
+    "id": "p1"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "17:40",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/חיים-שאל/"
+ },
+ {
+  "id": "k073f0ab112",
+  "name": "חסידי רדומסק",
+  "nusach": "ספרד",
+  "address": "בלפור 37",
+  "lat": 32.0276272,
+  "lng": 34.745635,
+  "phone": "0505736336",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:30",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/45296873/"
+ },
+ {
+  "id": "k6f5bbc6ee1",
+  "name": "חסידים",
+  "nusach": "ספרד",
+  "address": "הרב קוקיס",
+  "lat": 32.021189,
+  "lng": 34.7423311,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "19:20",
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "20:00",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:30",
+    "id": "p4"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/חסידים-5/"
+ },
+ {
+  "id": "k3accc887ff",
+  "name": "ישיבת שובו בנים",
+  "nusach": "חסידי",
+  "address": "השלושה 18",
+  "lat": 32.0275588,
+  "lng": 34.7544095,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -20,
+    "id": "p1"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "07/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/15959236/"
+ },
+ {
+  "id": "k7e501ac464",
+  "name": "כולל \"למען שמו באהבה",
+  "nusach": "ספרד",
+  "address": "הרצל בבת ים מול בני עקיבא",
+  "lat": 32.021902,
+  "lng": 34.743145,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "12:55",
+    "id": "p1"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "17:15",
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "21:00",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/כולל-למען-שמו-באהבה/"
+ },
+ {
+  "id": "k0d84788388",
+  "name": "מאור אל",
+  "nusach": "עדות המזרח",
+  "address": "הפלמ\"ח 16",
+  "lat": 32.0288449,
+  "lng": 34.7561896,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:15",
+    "id": "p1"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/מאור-אל/"
+ },
+ {
+  "id": "k51edff45ef",
+  "name": "מחזיקי תורה",
+  "nusach": "עדות המזרח",
+  "address": "שדרות העצמאות 23",
+  "lat": 32.0251596,
+  "lng": 34.7476932,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/מחזיקי-תורה/"
+ },
+ {
+  "id": "k8a8a02fd08",
+  "name": "מנין הצעירים רמת הנשיא",
+  "nusach": "עדות המזרח",
+  "address": "החרמון 4",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/מנין-הצעירים-רמת-הנשיא-2/"
+ },
+ {
+  "id": "kab813e47b1",
+  "name": "מרום ישראל",
+  "nusach": "ספרד",
+  "address": "הרצל 66",
+  "lat": 32.0246737,
+  "lng": 34.7431808,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:15",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:15",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "08:07",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:00",
+    "id": "p5"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -15,
+    "id": "p6"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "tzeit",
+    "offset": 0,
+    "id": "p7"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "20:00",
+    "id": "p8"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "18/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/מרום-ישראל/"
+ },
+ {
+  "id": "kcedb06c2a7",
+  "name": "משכן שמעון",
+  "nusach": "מרוקו",
+  "address": "פנקס 2",
+  "lat": 32.01874,
+  "lng": 34.746887,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -95,
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -75,
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "25/06/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/משכן-שמעון/"
+ },
+ {
+  "id": "k811f28a2cb",
+  "name": "נועם אלימלך ב'",
+  "nusach": "חב\"ד",
+  "address": "ויצמן 9",
+  "lat": 32.0282128,
+  "lng": 34.7503112,
+  "phone": "0544357706",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 0,
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:30",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 0,
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/8477043/"
+ },
+ {
+  "id": "k081ce74403",
+  "name": "נזר יוסף",
+  "nusach": "ירושלמי",
+  "address": "הרב צבי יהודה 8",
+  "lat": 32.0085987,
+  "lng": 34.7535792,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "06:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:10",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:30",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "09:15",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "17:50",
+    "id": "p5"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "19:00",
+    "id": "p6"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "21:30",
+    "id": "p7"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "17:45",
+    "id": "p8"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "05:45",
+    "id": "p9"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p10"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "17:45",
+    "id": "p11"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/נזר-יוסף/"
+ },
+ {
+  "id": "k2be6ff0f99",
+  "name": "נחליאלי",
+  "nusach": "אשכנז",
+  "address": "פנקס 2",
+  "lat": 32.0188317,
+  "lng": 34.7470175,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/בית-כנסת-נחליאלי/"
+ },
+ {
+  "id": "ka9b260ed56",
+  "name": "נצח ישראל",
+  "nusach": "אשכנז",
+  "address": "ירושלים 67",
+  "lat": 32.0259732,
+  "lng": 34.7529084,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 10,
+    "id": "p1"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 10,
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "havdalah",
+    "offset": -80,
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "14/08/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/נצח-ישראל-1/"
+ },
+ {
+  "id": "k4eba730116",
+  "name": "עדת ישורון",
+  "nusach": "עדות המזרח",
+  "address": "כצנלסון 39",
+  "lat": 32.020005,
+  "lng": 34.7544814,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "02/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/עדת-ישורון-3/"
+ },
+ {
+  "id": "k1fd3016959",
+  "name": "עץ החיים",
+  "nusach": "תימן בלדי",
+  "address": "הגיבורים 6",
+  "lat": 32.0302527,
+  "lng": 34.7528262,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/עץ-החיים/"
+ },
+ {
+  "id": "k0ae44ed683",
+  "name": "עץ חיים",
+  "nusach": "תימן בלדי",
+  "address": "הגיבורים",
+  "lat": 32.030194,
+  "lng": 34.754885,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/עץ-חיים/"
+ },
+ {
+  "id": "k41a8e03d3c",
+  "name": "פאר יפית",
+  "nusach": "עדות המזרח",
+  "address": "ליבורנו 36",
+  "lat": 32.011758,
+  "lng": 34.760036,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -20,
+    "id": "p3"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -5,
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p5"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/פאר-יפית/"
+ },
+ {
+  "id": "kb00470ef28",
+  "name": "צדיקי מרוקו",
+  "nusach": "לפי החזן",
+  "address": "גבעתי 6",
+  "lat": 32.0152,
+  "lng": 34.74704,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:45",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -110,
+    "id": "p2"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -75,
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/צדיקי-מרוקו-/"
+ },
+ {
+  "id": "k3419c68c77",
+  "name": "צור משה",
+  "nusach": "ספרד",
+  "address": "הנרייטה סולד 4",
+  "lat": 32.0178059,
+  "lng": 34.7605082,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p1"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 10,
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/צור-משה/"
+ },
+ {
+  "id": "k2b02a2ad91",
+  "name": "רבי מאיר בעל הנס",
+  "nusach": "ספרד",
+  "address": "השלושה 8",
+  "lat": 32.0273391,
+  "lng": 34.7552421,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     1,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "note": "שני וחמישי",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "id": "p4"
+   },
+   {
+    "type": "שחרית",
+    "days": [],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "note": "ראש חודש",
+    "id": "p5"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "18:20",
+    "id": "p6"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "summer",
+    "mode": "fixed",
+    "time": "20:10",
+    "id": "p7"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p8"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "winter",
+    "mode": "fixed",
+    "time": "16:00",
+    "id": "p9"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "07/07/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/רבי-מאיר-בעל-הנס-6/"
+ },
+ {
+  "id": "kb0cebd0b83",
+  "name": "רמות ים",
+  "nusach": "ספרד",
+  "address": "בר אילן 27",
+  "lat": null,
+  "lng": null,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:00",
+    "id": "p1"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "20:00",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 15,
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -1,
+    "id": "p5"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/75608286/"
+ },
+ {
+  "id": "k353ea8404a",
+  "name": "רמת עופר(ברמת הנשיא)",
+  "nusach": "לפי החזן",
+  "address": "קרן היסוד 3 3",
+  "lat": 32.0051845,
+  "lng": 34.7492571,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 5,
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:45",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "havdalah",
+    "offset": -60,
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/רמת-עופרברמת-הנשיא/"
+ },
+ {
+  "id": "kebb1853d80",
+  "name": "רשב\"י",
+  "nusach": "מרוקו",
+  "address": "הנביאים",
+  "lat": 32.0108992,
+  "lng": 34.7450929,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "08:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/רשבי/"
+ },
+ {
+  "id": "kfd566f2f26",
+  "name": "רשב\"י",
+  "nusach": "מרוקו",
+  "address": "רוטשילד 18",
+  "lat": 32.0265424,
+  "lng": 34.7449208,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p2"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/רשבי-10/"
+ },
+ {
+  "id": "k7c39ad24a0",
+  "name": "שבת אחים",
+  "nusach": "",
+  "address": "בזל 5",
+  "lat": 32.0161527,
+  "lng": 34.7404681,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "17/08/25",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/שבת-אחים-11/"
+ },
+ {
+  "id": "kb914e0bca6",
+  "name": "שיכון ותיקים",
+  "nusach": "עדות המזרח",
+  "address": "כצלנסון 39",
+  "lat": 32.020005,
+  "lng": 34.7544814,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p2"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": -10,
+    "id": "p3"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "20:10",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:10",
+    "id": "p5"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "19:20",
+    "id": "p6"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p7"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "13:00",
+    "id": "p8"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "15:40",
+    "id": "p9"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "19/01/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/94706211/"
+ },
+ {
+  "id": "k2c7979bccc",
+  "name": "שערי צדק על שם ר' משה ישי זצ\"ל",
+  "nusach": "תוניס",
+  "address": "מעבר ישי 6",
+  "lat": 32.0263557,
+  "lng": 34.7465904,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/ישי/"
+ },
+ {
+  "id": "kd6fb1bdd87",
+  "name": "תורת ישרים",
+  "nusach": "עדות המזרח",
+  "address": "עוזיאל",
+  "lat": 32.022293,
+  "lng": 34.748438,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "28/03/26",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/תורת-ישרים/"
+ },
+ {
+  "id": "k4f6e540bd0",
+  "name": "תפארת בנים",
+  "nusach": "ספרד",
+  "address": "רבינוביץ´ 15",
+  "lat": 31.9980651,
+  "lng": 34.772865,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     1,
+     4
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:45",
+    "note": "שני וחמישי",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p3"
+   },
+   {
+    "type": "שחרית",
+    "days": [],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:45",
+    "note": "ראש חודש",
+    "id": "p4"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": -20,
+    "id": "p5"
+   },
+   {
+    "type": "ערבית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "season": "all",
+    "mode": "sunset",
+    "offset": 20,
+    "id": "p6"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 0,
+    "id": "p7"
+   },
+   {
+    "type": "קבלת שבת",
+    "days": [
+     5
+    ],
+    "season": "all",
+    "mode": "candles",
+    "offset": 20,
+    "id": "p8"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:30",
+    "id": "p9"
+   },
+   {
+    "type": "מנחה",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "havdalah",
+    "offset": -90,
+    "id": "p10"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/תפארת-בנים-4/"
+ },
+ {
+  "id": "k87cd3a3691",
+  "name": "תפארת ציון",
+  "nusach": "תימן בלדי",
+  "address": "הגבורים 1",
+  "lat": 32.0305,
+  "lng": 34.755271,
+  "phone": "",
+  "notes": "",
+  "prayers": [
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "05:30",
+    "id": "p1"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "06:15",
+    "id": "p2"
+   },
+   {
+    "type": "שחרית",
+    "days": [
+     6
+    ],
+    "season": "all",
+    "mode": "fixed",
+    "time": "07:00",
+    "id": "p3"
+   }
+  ],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/תפארת-ציון-2/"
+ },
+ {
+  "id": "k8538c8a387",
+  "name": "תפארת שלום",
+  "nusach": "תימן שאמי",
+  "address": "כצנלסון 51",
+  "lat": 32.020005,
+  "lng": 34.7544814,
+  "phone": "",
+  "notes": "",
+  "prayers": [],
+  "source": "kipa",
+  "sourceUpdated": "",
+  "sourceUrl": "https://www.kipa.co.il/בתי-כנסת/בת-ים/תפארת-שלום-3/"
+ }
+]

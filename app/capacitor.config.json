@@ -1,0 +1,8 @@
+{
+  "appId": "il.batyam.minyanim",
+  "appName": "מניינים בבת ים",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0F2D5C" },
+  "ios": { "backgroundColor": "#0F2D5C", "contentInset": "never" },
+  "plugins": { "CapacitorHttp": { "enabled": false } }
+}
