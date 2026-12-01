@@ -3,9 +3,10 @@
 // (android/app/google-services.json, ios/App/App/GoogleService-Info.plist). Otherwise it stays silent.
 import { Capacitor } from '@capacitor/core';
 import * as store from './store.js';
+import { PUSH_READY } from './firebase-config.js';
 import { S, toast } from './ui.js';
 
-export const pushAvailable = () => Capacitor.isNativePlatform() && store.LIVE;
+export const pushAvailable = () => PUSH_READY && Capacitor.isNativePlatform() && store.LIVE;
 let started = false;
 export async function initPush() {
   if (!pushAvailable() || started) return;

@@ -71,7 +71,7 @@ function renderMore(root) {
       h('li', { text: 'זמני היום והשבת: לוח אור החיים (calendar.2net.co.il)' }),
       h('li', { text: 'מיקומים: OpenStreetMap' })),
     h('p', {}, h('a', { href: COUNCIL.site, target: '_blank', rel: 'noopener', text: t('openSite') })),
-    h('p', { class: 'fineprint', text: `גרסה 2.0 · ${S.meta.source === 'live' ? 'מאגר מקוון' : 'נתונים מקומיים'}` })));
+    h('p', { class: 'fineprint', text: `גרסה 2.1 · ${S.meta.source === 'live' ? 'מאגר מקוון' : 'נתונים מקומיים'}` })));
 }
 
 // ---------- boot ----------
