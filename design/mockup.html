@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דוגמת עיצוב – אפליקציית המועצה הדתית בת ים</title>
+<style>
+@font-face { font-family: Heebo; font-weight: 400; src: url(../app/node_modules/@fontsource/heebo/files/heebo-hebrew-400-normal.woff2); }
+@font-face { font-family: Heebo; font-weight: 500; src: url(../app/node_modules/@fontsource/heebo/files/heebo-hebrew-500-normal.woff2); }
+@font-face { font-family: Heebo; font-weight: 700; src: url(../app/node_modules/@fontsource/heebo/files/heebo-hebrew-700-normal.woff2); }
+@font-face { font-family: Heebo; font-weight: 800; src: url(../app/node_modules/@fontsource/heebo/files/heebo-hebrew-800-normal.woff2); }
+@font-face { font-family: HeeboL; font-weight: 400 800; src: url(../app/node_modules/@fontsource/heebo/files/heebo-latin-500-normal.woff2); }
+/* Palette taken from mdby.org.il: council blue, deep navy footer, cream page, warm yellow underline */
+:root { --blue: #315C94; --navy: #144775; --ink: #1D3557; --muted: #6A7D96; --cream: #FFFBF1; --sand: #FFF2D2; --yellow: #FFD36B;
+  --gold: #E9A800; --line: #E8E1CF; --white: #fff; --red: #C8553D; --milk: #3F88C5; --parve: #6A994E; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #DCE3EC; font-family: Heebo, HeeboL, Arial, sans-serif; color: var(--ink); padding: 40px 40px 30px; }
+.row { display: flex; gap: 44px; justify-content: center; align-items: flex-start; }
+.col { display: grid; gap: 14px; justify-items: center; }
+.col > b { font-size: 22px; color: var(--navy); }
+.phone { width: 390px; height: 844px; border-radius: 52px; background: #0E1622; padding: 12px; box-shadow: 0 30px 60px rgba(20, 40, 70, .35); }
+.scr { width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: var(--cream); position: relative; display: flex; flex-direction: column; }
+.scr > * { flex-shrink: 0; }
+.list { flex-shrink: 1 !important; min-height: 0; }
+.status { height: 34px; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; font-size: 13px; font-weight: 700; direction: ltr; color: var(--ink); flex: none; }
+.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tabbar { margin-top: auto; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid var(--line); padding: 8px 6px 22px; }
+.tabbar span { display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 500; }
+.tabbar span.on { color: var(--blue); font-weight: 700; }
+.tabbar .ic { width: 24px; height: 24px; }
+/* home */
+.hhead { padding: 0 18px 10px; display: flex; align-items: center; justify-content: space-between; }
+.hhead img { height: 54px; }
+.bell { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: grid; place-items: center; color: var(--blue); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.strip { margin: 0 14px; background: var(--blue); color: #fff; border-radius: 18px; padding: 12px 14px; display: grid; gap: 8px; position: relative; overflow: hidden; }
+.strip::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--yellow); }
+.strip .d { font-size: 13px; opacity: .9; }
+.strip .d b { font-weight: 700; opacity: 1; }
+.strip .s { display: flex; gap: 14px; align-items: center; }
+.strip .s div { display: grid; font-size: 11px; opacity: .9; }
+.strip .s strong { font-size: 20px; font-weight: 700; direction: ltr; text-align: right; }
+.strip .s .par { margin-inline-start: auto; text-align: left; }
+.strip .s .par strong { font-size: 16px; }
+.search { margin: 10px 14px 0; background: #fff; border-radius: 14px; padding: 11px 14px; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; box-shadow: 0 2px 8px rgba(20,71,117,.06); }
+.near { margin: 10px 14px 0; background: #fff; border: 1.5px solid var(--yellow); border-radius: 18px; padding: 12px 14px; display: grid; gap: 6px; }
+.near .t { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--gold); }
+.near .m { display: flex; gap: 12px; align-items: center; }
+.near .m strong { font-size: 27px; font-weight: 800; color: var(--navy); direction: ltr; }
+.near .m div { display: grid; font-size: 13px; color: var(--muted); }
+.near .m div b { font-size: 16px; color: var(--ink); }
+.waze { margin-inline-start: auto; background: #33CCFF; color: #0A2540; font-weight: 700; font-size: 13px; border-radius: 10px; padding: 8px 12px; display: inline-flex; gap: 5px; align-items: center; }
+.waze .ic { width: 16px; height: 16px; }
+.cats { margin: 12px 14px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cat { background: #fff; border-radius: 18px; padding: 10px 4px 9px; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 13.5px; font-weight: 700; color: var(--navy); box-shadow: 0 2px 8px rgba(20,71,117,.07); position: relative; }
+.cat .ic { width: 30px; height: 30px; color: var(--blue); stroke-width: 1.6; }
+.cat small { font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: -4px; }
+.cat.new::before { content: "חדש"; position: absolute; top: 6px; left: 6px; font-size: 9px; background: var(--yellow); color: var(--navy); border-radius: 6px; padding: 0 5px; font-weight: 800; }
+.contact { margin: 10px 14px 0; background: var(--navy); color: #fff; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.contact b { font-size: 14px; }
+.contact .pill { margin-inline-start: auto; background: #25D366; color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 12px; }
+/* list pages */
+.top { background: var(--blue); color: #fff; padding: 6px 16px 16px; position: relative; flex: none; }
+.top::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--yellow); }
+.top .bar { display: flex; align-items: center; gap: 10px; }
+.top h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.top .cnt { font-size: 12px; opacity: .85; margin-inline-start: auto; }
+.top .srch { margin-top: 12px; background: rgba(255,255,255,.14); border-radius: 12px; padding: 9px 12px; font-size: 13px; display: flex; gap: 8px; align-items: center; color: #E3ECF8; }
+.chips { display: flex; gap: 6px; padding: 12px 14px 0; flex-wrap: nowrap; overflow: hidden; flex: none; }
+.chip { flex: none; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 500; }
+.chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chip.y { background: var(--yellow); border-color: var(--yellow); color: var(--navy); font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
+.chip.y .ic { width: 14px; height: 14px; }
+.list { padding: 12px 14px 0; display: grid; gap: 10px; overflow: hidden; }
+.card { background: #fff; border-radius: 18px; padding: 12px 14px; display: grid; gap: 8px; box-shadow: 0 2px 8px rgba(20,71,117,.07); }
+.card .h { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.card h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); }
+.card .sub { font-size: 12.5px; color: var(--muted); }
+.dist { font-size: 12px; font-weight: 700; color: var(--blue); background: #EAF1FA; border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+.badges { display: flex; gap: 5px; flex-wrap: wrap; }
+.bd { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 8px; }
+.bd.meh { background: var(--yellow); color: var(--navy); }
+.bd.reg { background: #EEF2F7; color: var(--muted); }
+.bd.meat { background: #FBE6E1; color: var(--red); }
+.bd.milk { background: #E3EFFA; color: var(--milk); }
+.bd.parve { background: #E9F2E1; color: var(--parve); }
+.bd.open { background: #E4F5EA; color: #1E7A46; }
+.acts { display: flex; gap: 6px; }
+.btn { flex: 1; white-space: nowrap; display: inline-flex; justify-content: center; align-items: center; gap: 6px; border-radius: 11px; padding: 8px 6px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); color: var(--navy); background: #fff; }
+.btn .ic { width: 16px; height: 16px; }
+.btn.wz { background: #33CCFF; border-color: #33CCFF; color: #0A2540; }
+.btn.call { color: var(--blue); flex: 1.45; direction: ltr; }
+.seg { margin: 12px 14px 0; background: #F1EADA; border-radius: 12px; padding: 3px; display: grid; grid-template-columns: repeat(3, 1fr); flex: none; }
+.seg span { text-align: center; padding: 7px; border-radius: 9px; font-size: 13px; font-weight: 500; }
+.seg span.on { background: #fff; color: var(--blue); font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.info { margin: 12px 14px 0; background: var(--sand); border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; font-size: 13px; flex: none; }
+.info b.big { font-size: 15px; color: var(--navy); }
+.info .bk { background: var(--blue); color: #fff; border-radius: 11px; padding: 9px; text-align: center; font-weight: 700; font-size: 13.5px; }
+.note { margin: 10px 14px 0; font-size: 12px; background: #fff; border-radius: 12px; padding: 8px 12px; border-inline-start: 4px solid var(--yellow); flex: none; }
+.foot { text-align: center; color: #4A5D78; font-size: 15px; margin-top: 22px; }
+.foot b { color: var(--navy); }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shul" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M12 2l1 1.7h2l-1 1.6 1 1.7h-2L12 8.7 11 7H9l1-1.7L9 3.7h2z"/></symbol>
+  <symbol id="i-mikve" viewBox="0 0 24 24"><path d="M2 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M2 21c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 8h6M7 11h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h6v17H5a2 2 0 0 0-2 2z"/><path d="M21 5a2 2 0 0 0-2-2h-6v17h6a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 2v9M4 2v5a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0M2 21h20M12 5v2M5 9.5l1.4 1M19 9.5l-1.4 1"/></symbol>
+  <symbol id="i-eruv" viewBox="0 0 24 24"><path d="M4 21V8M20 21V8M2 8c3-2 7-3 10-3s7 1 10 3"/><circle cx="4" cy="8" r="1"/><circle cx="20" cy="8" r="1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/><path d="M8 14h3l1-2 1 3 1-1h2"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M2 21h20M9 21v-6h6v6M8 10h2M14 10h2"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+</svg>
+<div class="row">
+  <!-- ============ HOME ============ -->
+  <div class="col"><b>1. דף הבית</b>
+  <div class="phone"><div class="scr">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="hhead"><img src="religious-council.png" alt="המועצה הדתית בת ים"><span class="bell"><svg class="ic"><use href="#i-bell"/></svg></span></div>
+    <div class="strip">
+      <div class="d"><b>יום שלישי, כ״א כסלו תשפ״ז</b> · 1 בדצמבר 2026</div>
+      <div class="s">
+        <div><span>הדלקת נרות</span><strong>16:17</strong></div>
+        <div><span>צאת השבת</span><strong>17:08</strong></div>
+        <div class="par"><span>פרשת השבוע</span><strong>וישב</strong></div>
+      </div>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>חיפוש בית כנסת, מקווה, עסק כשר…</div>
+    <div class="near">
+      <div class="t"><span>⦿ קרוב אליך עכשיו</span><span style="color:var(--muted);font-weight:500">350 מ׳ ממך</span></div>
+      <div class="m"><strong>06:45</strong><div><b>שחרית · היכל הקודש</b>ויצמן 56</div><span class="waze"><svg class="ic"><use href="#i-nav"/></svg>Waze</span></div>
+    </div>
+    <div class="cats">
+      <div class="cat"><svg class="ic"><use href="#i-clock"/></svg>מניינים בעיר<small>המניין הבא</small></div>
+      <div class="cat"><svg class="ic"><use href="#i-shul"/></svg>בתי כנסת<small>90 בתי כנסת</small></div>
+      <div class="cat"><svg class="ic"><use href="#i-mikve"/></svg>מקוואות<small>נשים · גברים · כלים</small></div>
+      <div class="cat"><svg class="ic"><use href="#i-book"/></svg>שיעורי תורה<small>גברים · נשים · נוער</small></div>
+      <div class="cat"><svg class="ic"><use href="#i-food"/></svg>עסקים כשרים<small>225 עסקים</small></div>
+      <div class="cat"><svg class="ic"><use href="#i-sun"/></svg>זמני היום<small>לוח אור החיים</small></div>
+      <div class="cat new"><svg class="ic"><use href="#i-eruv"/></svg>עירוב וגניזה<small>מפה · מוקדים</small></div>
+      <div class="cat new"><svg class="ic"><use href="#i-heart"/></svg>גמ״חים<small>לפי נושא</small></div>
+      <div class="cat new"><svg class="ic"><use href="#i-office"/></svg>שירותי המועצה<small>נישואין · אבלות</small></div>
+    </div>
+    <div class="contact"><svg class="ic"><use href="#i-phone"/></svg><div><b>המועצה הדתית</b><br>03-5068883 · פנקס 2</div><span class="pill">וואטסאפ</span></div>
+    <div class="tabbar">
+      <span class="on"><svg class="ic"><use href="#i-home"/></svg>בית</span>
+      <span><svg class="ic"><use href="#i-loc"/></svg>קרוב אליי</span>
+      <span><svg class="ic"><use href="#i-search"/></svg>חיפוש</span>
+      <span><svg class="ic"><use href="#i-dots"/></svg>עוד</span>
+    </div>
+  </div></div></div>
+
+  <!-- ============ KOSHER BUSINESSES ============ -->
+  <div class="col"><b>2. קטגוריה: עסקים כשרים</b>
+  <div class="phone"><div class="scr">
+    <div class="status" style="background:var(--blue);color:#fff"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top">
+      <div class="bar"><svg class="ic"><use href="#i-back"/></svg><h2>עסקים כשרים</h2><span class="cnt">225 עסקים בפיקוח המועצה</span></div>
+      <div class="srch"><svg class="ic" style="width:18px;height:18px"><use href="#i-search"/></svg>חיפוש לפי שם או רחוב</div>
+    </div>
+    <div class="chips"><span class="chip y"><svg class="ic"><use href="#i-loc"/></svg>קרוב אליי</span><span class="chip on">הכל</span><span class="chip">מסעדות</span><span class="chip">אטליזים</span><span class="chip">מאפיות</span><span class="chip">קייטרינג</span></div>
+    <div class="chips" style="padding-top:8px"><span class="chip">בשרי</span><span class="chip">חלבי</span><span class="chip">פרווה</span><span class="chip on">מהדרין בלבד</span></div>
+    <div class="list">
+      <div class="card"><div class="h"><div><h3>בחבוש שווארמה</h3><div class="sub">מסעדה · רוטשילד 27</div></div><span class="dist">280 מ׳</span></div>
+        <div class="badges"><span class="bd meh">מהדרין</span><span class="bd meat">בשרי</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>054-9720400</span></div></div>
+      <div class="card"><div class="h"><div><h3>הקוסם האיטלקי</h3><div class="sub">פיצריה · ירושלים 11</div></div><span class="dist">650 מ׳</span></div>
+        <div class="badges"><span class="bd meh">מהדרין</span><span class="bd milk">חלבי</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>03-6593333</span></div></div>
+      <div class="card"><div class="h"><div><h3>המאפיה</h3><div class="sub">קונדיטוריה · בלפור 120</div></div><span class="dist">1.1 ק״מ</span></div>
+        <div class="badges"><span class="bd meh">מהדרין</span><span class="bd milk">חלבי</span><span class="bd parve">פרווה</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>03-5510416</span></div></div>
+      <div class="card"><div class="h"><div><h3>ההולנדי המעופף</h3><div class="sub">מסעדה · בלפור 140</div></div><span class="dist">1.3 ק״מ</span></div>
+        <div class="badges"><span class="bd meh">מהדרין</span><span class="bd meat">בשרי</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>050-4400686</span></div></div>
+    </div>
+    <div class="tabbar">
+      <span><svg class="ic"><use href="#i-home"/></svg>בית</span>
+      <span><svg class="ic"><use href="#i-loc"/></svg>קרוב אליי</span>
+      <span><svg class="ic"><use href="#i-search"/></svg>חיפוש</span>
+      <span><svg class="ic"><use href="#i-dots"/></svg>עוד</span>
+    </div>
+  </div></div></div>
+
+  <!-- ============ MIKVAOT ============ -->
+  <div class="col"><b>3. קטגוריה: מקוואות</b>
+  <div class="phone"><div class="scr">
+    <div class="status" style="background:var(--blue);color:#fff"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="top">
+      <div class="bar"><svg class="ic"><use href="#i-back"/></svg><h2>מקוואות</h2><span class="cnt">באחריות המועצה הדתית</span></div>
+    </div>
+    <div class="seg"><span class="on">נשים</span><span>גברים</span><span>כלים</span></div>
+    <div class="info">
+      <b class="big">פתוח היום מהשקיעה (16:37) עד 21:00</b>
+      <span>שעון חורף · יום שישי: מכניסת השבת למשך שעה</span>
+      <span class="bk">חובה לקבוע תור · 052-6551876</span>
+    </div>
+    <div class="note">מקווה ורדים בשיפוץ. הטבילה עברה זמנית למקווה מעיין רפאל.</div>
+    <div class="list">
+      <div class="card"><div class="h"><div><h3>מעיין רפאל</h3><div class="sub">ליבורנו 36</div></div><span class="dist">400 מ׳</span></div>
+        <div class="badges"><span class="bd open">טבילת כלים 24 שעות</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>03-5076933</span></div></div>
+      <div class="card"><div class="h"><div><h3>טהרת אסתר</h3><div class="sub">הלפר 38</div></div><span class="dist">1.6 ק״מ</span></div>
+        <div class="badges"><span class="bd open">טבילת כלים 24 שעות</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>03-5078442</span></div></div>
+      <div class="card"><div class="h"><div><h3>עמידר</h3><div class="sub">החלוצים 11</div></div><span class="dist">2.2 ק״מ</span></div>
+        <div class="badges"><span class="bd open">טבילת כלים 24 שעות</span></div>
+        <div class="acts"><span class="btn wz"><svg class="ic"><use href="#i-nav"/></svg>Waze</span><span class="btn">מפות</span><span class="btn call"><svg class="ic"><use href="#i-phone"/></svg>03-7327210</span></div></div>
+    </div>
+    <div class="tabbar">
+      <span><svg class="ic"><use href="#i-home"/></svg>בית</span>
+      <span><svg class="ic"><use href="#i-loc"/></svg>קרוב אליי</span>
+      <span><svg class="ic"><use href="#i-search"/></svg>חיפוש</span>
+      <span><svg class="ic"><use href="#i-dots"/></svg>עוד</span>
+    </div>
+  </div></div></div>
+</div>
+<p class="foot"><b>דוגמת עיצוב</b> · השמות, הכתובות, הטלפונים והשעות לקוחים מאתר המועצה הדתית (mdby.org.il) · המרחקים ("280 מ׳") להמחשה בלבד</p>
+</body></html>
