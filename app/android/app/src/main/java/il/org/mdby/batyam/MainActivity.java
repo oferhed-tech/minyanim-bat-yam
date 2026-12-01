@@ -1,4 +1,4 @@
-package il.batyam.minyanim;
+package il.org.mdby.batyam;
 
 import com.getcapacitor.BridgeActivity;
 

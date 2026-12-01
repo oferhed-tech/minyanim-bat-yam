@@ -5,29 +5,29 @@ service cloud.firestore {
     function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function isEditor() { return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/editors/$(request.auth.uid))); }
 
-    // בתי כנסת, מניינים ושיעורי תורה: כל אחד יכול לקרוא, רק עורכים מאושרים יכולים לשנות
-    match /synagogues/{id} {
-      allow read: if true;
-      allow create, update: if isEditor()
-        && request.resource.data.name is string && request.resource.data.name.size() > 0
-        && request.resource.data.prayers is list && request.resource.data.prayers.size() < 80
-        && (!('lessons' in request.resource.data) || (request.resource.data.lessons is list && request.resource.data.lessons.size() < 60));
-      allow delete: if isEditor();
+    // תוכן ציבורי: כל אחד קורא, רק עורכים מאושרים כותבים
+    match /synagogues/{id}   { allow read: if true; allow write: if isEditor() && (request.method == 'delete' || (request.resource.data.name is string && request.resource.data.name.size() > 0)); }
+    match /lessons/{id}      { allow read: if true; allow write: if isEditor(); }
+    match /mikvaot/{id}      { allow read: if true; allow write: if isEditor(); }
+    match /businesses/{id}   { allow read: if true; allow write: if isEditor(); }
+    match /gemachs/{id}      { allow read: if true; allow write: if isEditor(); }
+    match /geniza/{id}       { allow read: if true; allow write: if isEditor(); }
+    match /institutions/{id} { allow read: if true; allow write: if isEditor(); }
+    match /events/{id}       { allow read: if true; allow write: if isEditor(); }
+
+    // הודעות המועצה ומצב העירוב: רק מנהל
+    match /announcements/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{name}    { allow read: if true; allow write: if (name == 'eruv' && isAdmin()) || (name != 'eruv' && isEditor()); }
+
+    // טלפונים שאישרו התראות: כל מכשיר רושם את עצמו, אף אחד לא קורא את הרשימה מהאפליקציה
+    match /pushTokens/{id} {
+      allow create, update: if request.resource.data.token is string && request.resource.data.token.size() < 400 && request.resource.data.keys().hasOnly(['token', 'platform', 'lang', 'updatedAt']);
+      allow read, delete: if false;
     }
 
-    // עורכים מאושרים: רק מנהל מוסיף או מסיר
-    match /editors/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow write: if isAdmin();
-    }
-
-    // מנהלים: נקבעים ידנית במסוף Firebase בלבד
-    match /admins/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      allow write: if false;
-    }
-
-    // בקשות הרשאה: כל משתמש רשום יוצר בקשה אחת לעצמו, המנהל מאשר או דוחה
+    // הרשאות עורכים
+    match /editors/{uid}  { allow read: if signedIn() && (request.auth.uid == uid || isAdmin()); allow write: if isAdmin(); }
+    match /admins/{uid}   { allow read: if signedIn() && request.auth.uid == uid; allow write: if false; }
     match /requests/{uid} {
       allow create: if signedIn() && request.auth.uid == uid;
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());

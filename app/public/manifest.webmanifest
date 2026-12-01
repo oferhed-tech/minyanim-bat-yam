@@ -1,14 +1,14 @@
 {
-  "name": "מניינים בבת ים",
-  "short_name": "מניינים בת ים",
-  "description": "זמני תפילות, שיעורי תורה, בתי כנסת וזמני היום בבת ים",
+  "name": "המועצה הדתית בת ים",
+  "short_name": "מועצה דתית בת ים",
+  "description": "מניינים, בתי כנסת, מקוואות, שיעורי תורה, עסקים כשרים וזמני היום בבת ים",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0F2D5C",
-  "theme_color": "#0F2D5C",
+  "background_color": "#FFFBF1",
+  "theme_color": "#315C94",
   "icons": [
     {
       "src": "icons/icon-192.png",

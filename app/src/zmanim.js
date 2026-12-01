@@ -121,3 +121,4 @@ export function daysLabel(days, note) {
   return ds.map(nm).join(', ');
 }
 export function seasonOk(p, key) { return !p.season || p.season === 'all' || (p.season === 'summer') === isSummer(key); }
+export function shabbatList(fromKey, n) { return table.shabbat.filter(s => s.end >= fromKey).slice(0, n); }

@@ -1,8 +1,11 @@
-// מקור הנתונים: Firestore כשהוגדר פרויקט Firebase, אחרת הקובץ שמגיע עם האפליקציה.
+// Data source: Firestore once a Firebase project is configured; until then (and offline) the files bundled with the app.
 import cfg from './firebase-config.js';
 
 export const LIVE = !!(cfg.apiKey && cfg.projectId);
-let fb = null; // lazily loaded firebase modules + instances
+// Collections and their bundled starting data (public/data/*.json)
+export const COLLECTIONS = ['synagogues', 'lessons', 'mikvaot', 'businesses', 'gemachs', 'geniza', 'institutions', 'announcements', 'events'];
+const BUNDLED = { synagogues: 'synagogues', lessons: 'lessons', mikvaot: 'mikvaot', businesses: 'businesses', gemachs: 'gemachs', geniza: 'geniza', institutions: 'institutions' };
+let fb = null;
 
 async function firebase() {
   if (fb) return fb;
@@ -10,28 +13,36 @@ async function firebase() {
   const app = initializeApp(cfg);
   let db;
   try { db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache() }); } catch { db = fs.getFirestore(app); }
-  // initializeAuth without a popup resolver works inside the Android/iOS WebView
   const auth = au.initializeAuth(app, { persistence: [au.indexedDBLocalPersistence, au.browserLocalPersistence] });
-  fb = { fs, au, db, auth };
+  fb = { fs, au, db, auth, app };
   return fb;
 }
 
-export async function loadBundled() {
-  const r = await fetch('data/synagogues.json'); return r.json();
+const bundledCache = {};
+export async function loadBundled(name) {
+  if (!BUNDLED[name]) return name === 'mikvaot' ? { general: {}, items: [] } : [];
+  if (!bundledCache[name]) bundledCache[name] = fetch(`data/${BUNDLED[name]}.json`).then(r => r.json()).catch(() => []);
+  return bundledCache[name];
 }
 
-/** Calls cb(list, meta) now and on every change. meta: {source: 'live'|'bundled', fromCache} */
-export async function subscribeSynagogues(cb, onError) {
-  const bundled = await loadBundled().catch(() => []);
-  if (!LIVE) { cb(bundled, { source: 'bundled' }); return () => {}; }
-  cb(bundled, { source: 'bundled', pending: true });
+/** Subscribe to every collection. cb(name, list, meta) is called for each one now and on every change. */
+export async function subscribeAll(cb, onError) {
+  const settled = await Promise.all(COLLECTIONS.map(async n => [n, await loadBundled(n)]));
+  for (const [n, data] of settled) {
+    if (n === 'mikvaot') { cb('mikvaot', data.items || [], { source: 'bundled' }); cb('mikvaotGeneral', data.general || {}, { source: 'bundled' }); }
+    else cb(n, data, { source: 'bundled' });
+  }
+  if (!LIVE) return;
   const { fs, db } = await firebase();
-  return fs.onSnapshot(fs.collection(db, 'synagogues'), snap => {
-    const list = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-    // An empty live database (before the admin imports the starting data) falls back to the bundled list.
-    if (!list.length) cb(bundled, { source: 'bundled', emptyLive: true, fromCache: snap.metadata.fromCache });
-    else cb(list, { source: 'live', fromCache: snap.metadata.fromCache });
-  }, e => onError && onError(e));
+  for (const [n, data] of settled) {
+    fs.onSnapshot(fs.collection(db, n), snap => {
+      const list = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+      if (!list.length && BUNDLED[n]) return cb(n, n === 'mikvaot' ? data.items : data, { source: 'bundled', emptyLive: true }); // before the admin imports
+      cb(n, list, { source: 'live', fromCache: snap.metadata.fromCache });
+    }, e => onError && onError(n, e));
+  }
+  fs.onSnapshot(fs.doc(db, 'settings', 'eruv'), d => cb('eruv', d.exists() ? d.data() : null, { source: 'live' }), () => {});
+  fs.onSnapshot(fs.doc(db, 'settings', 'mikvaot'), d => { if (d.exists()) cb('mikvaotGeneral', d.data(), { source: 'live' }); }, () => {});
 }
 
 // ---------- auth & roles ----------
@@ -40,13 +51,11 @@ export async function watchUser(cb) {
   const { au, auth, fs, db } = await firebase();
   au.onAuthStateChanged(auth, async user => {
     if (!user) return cb(null);
-    let role = 'pending';
+    let role = 'none';
     try {
-      const [a, e, r] = await Promise.all([
-        fs.getDoc(fs.doc(db, 'admins', user.uid)), fs.getDoc(fs.doc(db, 'editors', user.uid)), fs.getDoc(fs.doc(db, 'requests', user.uid)),
-      ]);
+      const [a, e, r] = await Promise.all([fs.getDoc(fs.doc(db, 'admins', user.uid)), fs.getDoc(fs.doc(db, 'editors', user.uid)), fs.getDoc(fs.doc(db, 'requests', user.uid))]);
       role = a.exists() ? 'admin' : e.exists() ? 'editor' : r.exists() ? 'pending' : 'none';
-    } catch (err) { console.warn(err); role = 'none'; }
+    } catch (err) { console.warn(err); }
     cb({ uid: user.uid, email: user.email, role });
   });
 }
@@ -62,18 +71,21 @@ export async function requestAccess({ email, password, name, phone, role }) {
   return cred.user;
 }
 
-// ---------- editor writes ----------
-function clean(s) {
-  const { id, ...rest } = s; return JSON.parse(JSON.stringify(rest)); // drop undefined values
-}
-export async function saveSynagogue(s, user) {
+// ---------- writes ----------
+const strip = o => JSON.parse(JSON.stringify(o, (k, v) => (k.startsWith('_') ? undefined : v)));
+export async function save(col, obj, user) {
   const { fs, db } = await firebase();
-  const data = { ...clean(s), updatedAt: Date.now(), updatedBy: user.email };
-  if (s.id) await fs.setDoc(fs.doc(db, 'synagogues', s.id), data);
-  else { const ref = await fs.addDoc(fs.collection(db, 'synagogues'), data); return ref.id; }
-  return s.id;
+  const { id, ...rest } = obj;
+  const data = { ...strip(rest), updatedAt: Date.now(), updatedBy: user.email };
+  if (id) { await fs.setDoc(fs.doc(db, col, id), data); return id; }
+  const ref = await fs.addDoc(fs.collection(db, col), { ...data, createdAt: Date.now() });
+  return ref.id;
 }
-export async function deleteSynagogue(id) { const { fs, db } = await firebase(); return fs.deleteDoc(fs.doc(db, 'synagogues', id)); }
+export async function remove(col, id) { const { fs, db } = await firebase(); return fs.deleteDoc(fs.doc(db, col, id)); }
+export async function setSetting(name, data, user) {
+  const { fs, db } = await firebase();
+  return fs.setDoc(fs.doc(db, 'settings', name), { ...strip(data), updatedAt: Date.now(), updatedBy: user.email });
+}
 
 // ---------- admin ----------
 export async function listRequests() {
@@ -88,15 +100,31 @@ export async function approve(r, admin) {
 }
 export async function reject(uid) { const { fs, db } = await firebase(); return fs.deleteDoc(fs.doc(db, 'requests', uid)); }
 export async function revoke(uid) { const { fs, db } = await firebase(); return fs.deleteDoc(fs.doc(db, 'editors', uid)); }
-export async function importBundled(admin) {
+/** Copy every bundled collection into Firestore (only collections that are still empty). */
+export async function importBundled(admin, onProgress) {
   const { fs, db } = await firebase();
-  const list = await loadBundled();
-  for (let i = 0; i < list.length; i += 400) {
-    const batch = fs.writeBatch(db);
-    list.slice(i, i + 400).forEach(s => batch.set(fs.doc(db, 'synagogues', s.id), { ...clean(s), updatedAt: Date.now(), updatedBy: admin.email }));
-    await batch.commit();
+  let total = 0;
+  for (const n of Object.keys(BUNDLED)) {
+    const existing = await fs.getDocs(fs.query(fs.collection(db, n), fs.limit(1)));
+    if (!existing.empty) continue;
+    const data = await loadBundled(n);
+    const list = n === 'mikvaot' ? data.items : data;
+    if (n === 'mikvaot') await fs.setDoc(fs.doc(db, 'settings', 'mikvaot'), data.general || {});
+    for (let i = 0; i < list.length; i += 400) {
+      const batch = fs.writeBatch(db);
+      list.slice(i, i + 400).forEach(x => { const { id, ...rest } = x; batch.set(fs.doc(db, n, id), { ...strip(rest), updatedAt: Date.now(), updatedBy: admin.email }); });
+      await batch.commit();
+    }
+    total += list.length; onProgress && onProgress(n, list.length);
   }
-  return list.length;
+  return total;
+}
+
+// ---------- push tokens ----------
+export async function savePushToken(token, platform, lang) {
+  if (!LIVE) return;
+  const { fs, db } = await firebase();
+  await fs.setDoc(fs.doc(db, 'pushTokens', token.slice(-120).replace(/[^A-Za-z0-9_-]/g, '_')), { token, platform, lang, updatedAt: Date.now() });
 }
 
 export function errorText(e) {
@@ -105,7 +133,7 @@ export function errorText(e) {
   if (c.includes('weak-password')) return 'הסיסמה צריכה להכיל לפחות 6 תווים.';
   if (c.includes('invalid-email')) return 'כתובת האימייל לא תקינה.';
   if (c.includes('too-many-requests')) return 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.';
-  if (c.includes('network')) return 'אין חיבור לאינטרנט. נסו שוב כשהחיבור יחזור.';
+  if (c.includes('network') || c.includes('unavailable')) return 'אין חיבור לאינטרנט. נסו שוב כשהחיבור יחזור.';
   if (c.includes('permission-denied')) return 'אין לך הרשאה לפעולה הזו. אם קיבלת אישור לאחרונה, צאו והיכנסו שוב.';
   return 'הפעולה נכשלה. נסו שוב.';
 }

@@ -3,13 +3,15 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>המיקום משמש להצגת בתי הכנסת והמניינים הקרובים אליך</string>
+	<string>המיקום משמש רק כדי להציג בתי כנסת, מקוואות ועסקים כשרים קרובים אליך. הוא לא נשמר.</string>
 	<key>LSApplicationQueriesSchemes</key>
-	<array><string>waze</string><string>comgooglemaps</string></array>
+	<array><string>waze</string><string>comgooglemaps</string><string>whatsapp</string></array>
+	<key>UIBackgroundModes</key>
+	<array><string>remote-notification</string></array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>he</string>
 	<key>CFBundleDisplayName</key>
-        <string>מניינים בבת ים</string>
+        <string>המועצה הדתית בת ים</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">מניינים בבת ים</string>
-    <string name="title_activity_main">מניינים בבת ים</string>
-    <string name="package_name">il.batyam.minyanim</string>
-    <string name="custom_url_scheme">il.batyam.minyanim</string>
+    <string name="app_name">המועצה הדתית בת ים</string>
+    <string name="title_activity_main">המועצה הדתית בת ים</string>
+    <string name="package_name">il.org.mdby.batyam</string>
+    <string name="custom_url_scheme">il.org.mdby.batyam</string>
 </resources>
